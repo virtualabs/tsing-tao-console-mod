@@ -8,51 +8,65 @@
   },"1": {
     "doc": "Installation",
     "title": "Installation",
-    "content": "This section details the installation of the TsingTao mod inside the console. ",
+    "content": "Installation ============ This section details the installation of the *TsingTao* mod inside the console. Disassembling the handeld ------------------------- First, remove the console lid and battery located on the rear side of the device. Then remove the six screws holding the the two halves of the console's main shell: {:refdef: style=\"text-align: center;\"} ![Location of the six screws](/tsing-tao-console-mod/assets/img/disassembly/rear-view.jpg) {: refdef} Once opened, extract the PCB from the device and put the two halves of the main shell aside. This PCB should look like the one below (note that there are a lot of variants for these handeld consoles, it is very likely that your PCB differs from the one showed here): {:refdef: style=\"text-align: center;\"} ![Original PCB extracted from handeld](/tsing-tao-console-mod/assets/img/disassembly/original-pcb.jpg) {: refdef} Disconnect the screen from the PCB: gently lift the socket's lip with a plastic tool (avoid using a blade or a flat screwdriver as it may damage the screen's ribbon) and caregully remove the ribbon from the socket. Keep this screen far from the workbench to avoid any scratch or damage (required in the final build). Desolder the speaker using a soldering iron and a pair of tweezers. Keep it in a secure place to avoid any damage, we will need it later. Prepping the board ------------------ We need to get rid of the original ASIC and flash memory to make some space for our mod: - desolder the main Flash chip by using a soldering iron or a hot plate (flash chip aspect may differ from the one showed below, depending on the version and variant) - with a dremel, cut the PCB following the lines showed below {:refdef: style=\"text-align: center;\"} ![Desolder main Flash and cut out ASIC](/tsing-tao-console-mod/assets/img/prepping/pcb-cut.jpg) {: refdef} Please desolder and cut wisely, avoid touching any other critical components like those related to power supply, USB port or screen connector. Cut as close as possible from the ASIC (the big black epoxy blob) and try to keep the reset button intact (the tactile switch placed just below the ASIC). Installing the main PCB ----------------------- Once the ASIC and Flash chip removed, place the main PCB of the *TsingTao* mod onto the original PCB in a way the screen connector is placed close to its original location. Use some double-sided tape to stick it to the original PCB before doing any soldering job. {:refdef: style=\"text-align: center;\"} ![Placing the mod onto the original PCB](/tsing-tao-console-mod/assets/img/prepping/mod-placing.jpg) {: refdef} Avoid covering the area marked in red as it holds the power supply circuit and make sure the screen connector aligns perfectly with the original screen connector location (marked in orange). Soldering the main mod's PCB ---------------------------- Before soldering, make sure you have already identified the main power supply lines: - `+5V` provided by the USB socket - `Vbat` that corresponds to the battery voltage, usually wired to the device's power switch - `Gnd` (basically tied to the original board's ground plane and USB socket's external case) Cut the USB socket `D+` and `D-` tracks and solder two wires: - one from the socket's `D+` pad to the mod's PCB `DP` pad - one from the socket's `D-` pad to the mod's PCB `DM` pad Then, solder the power supply wires: - from the board's `+5V` taken from the USB socket to the mod's PCB `5V` pad - from the board's `Vbat` power line to the mod's PCB `VBAT` pad - from the board's `GND` to the mod's PCB `GND` pad {:refdef: style=\"text-align: center;\"} ![Main mod PCB soldering](/tsing-tao-console-mod/assets/img/soldering/main-mod-pcb.png) {: refdef} The mod's main PCB is now conencted to the device's USB port and power lines. We can test it by connecting it to a host computer through a USB cable while keeping its power switch set to *OFF*. A USB device should be shortly detected and then disconnected as the ESP32 is keeping rebooting (since it has not already been programmed). Soldering the auxiliary PCB (handling buttons and sound) -------------------------------------------------------- The mod's auxiliary PCB is in charge of probing the console's buttons and sending audio to the external speaker. It should be placed on the back side of the handeld's original PCB, placed under the USB connector. This auxialiary PCB is connected to the mod's main PCB through a 8-pin flat ribbon. We use small enameled wires to connect the buttons to this PCB, as shown below: {:refdef: style=\"text-align: center;\"} ![Aux mod PCB soldering](/tsing-tao-console-mod/assets/img/soldering/aux-pcb.png) {: refdef} {:refdef: style=\"text-align: center;\"} ![Soldering buttons](/tsing-tao-console-mod/assets/img/soldering/buttons.jpg) {: refdef} Installing the SD card holder ----------------------------- Place and tape the SD card PCB module at the bottom of the original PCB's back side, as showed below: {:refdef: style=\"text-align: center;\"} ![SD card module taped](/tsing-tao-console-mod/assets/img/sdcard/sdcard.jpg) {: refdef} Once placed and secured, connect it to the main mod's PCB using a 6-pin flex ribbon. Cut the main shell's bottom half to make some room for the SD card and allow easy access from the outside. The picture below shows how it was done for our first prototype: {:refdef: style=\"text-align: center;\"} ![Cut shell](/tsing-tao-console-mod/assets/img/sdcard/shell-cut.jpg) {: refdef} ",
     "url": "/tsing-tao-console-mod/install.html",
     
     "relUrl": "/install.html"
   },"2": {
-    "doc": "Installation",
-    "title": "Disassembling the handeld",
-    "content": "First, remove the console lid and battery located on the rear side of the device. Then remove the six screws holding the the two halves of the console’s main shell: . TODO: image . Once opened, extract the PCB from the device and put the two halves of the main shell aside. This PCB should look like the one below (note that there are a lot of variants for these handeld consoles, it is very likely that your PCB differs from the one showed here): . Disconnect the screen from the PCB: gently lift the socket’s lip with a plastic tool (avoid using a blade or a flat screwdriver as it may damage the screen’s ribbon) and caregully remove the ribbon from the socket. Keep this screen far from the workbench to avoid any scratch or damage (required in the final build). Desolder the speaker using a soldering iron and a pair of tweezers. Keep it in a secure place to avoid any damage, we will need it later. ",
-    "url": "/tsing-tao-console-mod/install.html#disassembling-the-handeld",
+    "doc": "PCB Assembly",
+    "title": "PCB Assembly",
+    "content": "PCB Assembly ============ {:refdef: style=\"text-align: center;\"} ![3D render of the mod's PCB](/tsing-tao-console-mod/assets/img/pcb/3d-render.png) {: refdef} Gerber export ------------- This mod's PCB can be poroduced by many Chinese low-cost PCB manufacturers like [JLCPCB](https://jlcpcb.com) or [PCBWay](https://pcbway.com) using [this Gerber file (ZIP)](https://raw.githubusercontent.com/virtualabs/tsing-tao-console-mod/refs/heads/main/gerber/tsing-tao-mod-v1.gerber.zip). Bill of Materials ----------------- | Designator | Value | Footprint | Description | Quantity |----------------------|---------------------|------------------|--------------------------------|-----------| R12 | 1 M | 0805 | Resistor 250mW | 1 | R4 | 47.5 k | 0603 | Resistor 250mW | 1 | R3 | 22.1k | 0603 | Resistor 250mW | 1 | R11, R6, R7, R8 | 10 k | 0603 | Resistor 250mW | 4 | R5 | 1 k | 0603 | Resistor 250mW | 1 | R13, R14, R15, R16 | 4.7 k | 0603 | Resistor 250mW | 4 | C9 | 10 uF | 0603 | Capacitor | 1 | C2, C3, C6 | 10 uF | 0805 | Capacitor | 3 | C5 | 1 uF | 0805 | Capacitor | 1 | C1, C7, C10 | 100 nF | 0603 | Capacitor | 2 | C11, C12 | 220 pF | 0603 | Capacitor | 2 | C4 | 100nF | 0805 | Capacitor | 1 | FB1, FB2 | - | 0805 | Ferrite bead | 2 | Q1, Q2 | MMS8050 | SOT-23-3 | NPN transistor | 2 | J1 | FH12-24S-0.5SH-1MP | - | FPC connector, 24p, pitch 0.5mm| 1 | J2 | DM3AT-SF-PEJM5 | - | micro SD Card holder | 1 | J3, J4 | FH12-6S-0.5SH-1MP | - | FPC connector, 6p, pitch 0.5mm | 2 | J5, J6 | FH12-8S-0.5SH-1MP | - | FPC connector, 8p, pitch 0.5mm | 2 | U1 | AMS1117-3.3 | SOT-223-3 | LDO 3.3V 1A | 1 | U2 | CP2102N | QFN-28-1EP_5x5mm | USB-to-UART bridge | 1 | U3 | ESP32-S3-WROOM-1 | - | ESP32 S3, Espressif | 1 | U4 | MCP23017_ML | QFN-28-1EP_6x6mm | I2C GPIO expander, 16 IO | 1 | U5 | MAX98357A | TQFN-16-1EP_3x3mm| I2S Audio DAC + Amp. | 1 | PCB soldering ------------- *Note:* the pictures showed in this section have been taken during the soldering of the second prototype PCB. This previous version did not have mousebites and each section had to be soldered separately. The PCB version presented here does have mousebites and can be soldered in a single piece. To solder this printed circuit board, use the classic procedure: - apply solder paste using a stencil or by hand - pick and place components manually (mind their orientation, especially for ICs) - use a hot plate soldering device to heat up the PCB until the solder paste melt, make sure all components are soldered and remove from the hot plate. {:refdef: style=\"text-align: center;\"} ![Solder paste placed on pads](/tsing-tao-console-mod/assets/img/pcb/pcb-solder-paste.jpg) {: refdef} {:refdef: style=\"text-align: center;\"} ![Placing components on PCB](/tsing-tao-console-mod/assets/img/pcb/pcb-pick-place.jpg) {: refdef} {:refdef: style=\"text-align: center;\"} ![Reflow with a Mechanic hotplate](/tsing-tao-console-mod/assets/img/pcb/pcb-hot-plate.jpg) {: refdef} {:refdef: style=\"text-align: center;\"} ![Soldered PCB](/tsing-tao-console-mod/assets/img/pcb/pcb-soldered.jpg) {: refdef} ",
+    "url": "/tsing-tao-console-mod/pcb.html",
     
-    "relUrl": "/install.html#disassembling-the-handeld"
+    "relUrl": "/pcb.html"
   },"3": {
-    "doc": "Installation",
-    "title": "Prepping the board",
-    "content": "We need to get rid of the original ASIC and flash memory to make some space for our mod: . | desolder the main Flash chip by using a soldering iron or a hot plate (flash chip aspect may differ from the one showed below, depending on the version and variant) | with a dremel, cut the PCB following the lines showed below | . Please desolder and cut wisely, avoid touching any other critical components like those related to power supply, USB port or screen connector. Cut as close as possible from the ASIC (the big black epoxy blob) and try to keep the reset button intact (the tactile switch placed just below the ASIC). ",
-    "url": "/tsing-tao-console-mod/install.html#prepping-the-board",
+    "doc": "Flashing RetroGo",
+    "title": "Flashing Retro-Go",
+    "content": "Once the mod installed in the handeld console, it is time to flash the ESP32 system with a compatible Retro-Go version that has been specifically developed for this mod. Retro-Go is a wonderful ESP32 retro-gaming platform using various emulators to run old games on emulated consoles. It is easy to deploy and the project website does explain how to manage games on the device’s SD card and much more. ",
+    "url": "/tsing-tao-console-mod/retrogo.html#flashing-retro-go",
     
-    "relUrl": "/install.html#prepping-the-board"
+    "relUrl": "/retrogo.html#flashing-retro-go"
   },"4": {
-    "doc": "Installation",
-    "title": "Installing the main PCB",
-    "content": "Once the ASIC and Flash chip removed, place the main PCB of the TsingTao mod onto the original PCB in a way the screen connector is placed close to its original location. Use some double-sided tape to stick it to the original PCB before doing any soldering job. Avoid covering the area marked in red as it holds the power supply circuit and make sure the screen connector aligns perfectly with the original screen connector location (marked in orange). ",
-    "url": "/tsing-tao-console-mod/install.html#installing-the-main-pcb",
+    "doc": "Flashing RetroGo",
+    "title": "Download our custom Retro-Go image",
+    "content": "We provide a prebuilt image for this TsingTao mod that can be downloaded from our release page. This image has been specifically built for this mod and features some hardcoded configuration and custom drivers to correctly interface with the console screen and our dedicated daughter boards. You can also follow the build instructions to compile it from source, and flash the generated image into the mod system. ",
+    "url": "/tsing-tao-console-mod/retrogo.html#download-our-custom-retro-go-image",
     
-    "relUrl": "/install.html#installing-the-main-pcb"
+    "relUrl": "/retrogo.html#download-our-custom-retro-go-image"
   },"5": {
-    "doc": "Installation",
-    "title": "Soldering the main mod’s PCB",
-    "content": "Before soldering, make sure you have already identified the main power supply lines: . | +5V provided by the USB socket | Vbat that corresponds to the battery voltage, usually wired to the device’s power switch | Gnd (basically tied to the original board’s ground plane and USB socket’s external case) | . Cut the USB socket D+ and D- tracks and solder two wires: . | one from the socket’s D+ pad to the mod’s PCB DP pad | one from the socket’s D- pad to the mod’s PCB DM pad | . Then, solder the power supply wires: . | from the board’s +5V taken from the USB socket to the mod’s PCB 5V pad | from the board’s Vbat power line to the mod’s PCB VBAT pad | from the board’s GND to the mod’s PCB GND pad | . The mod’s main PCB is now conencted to the device’s USB port and power lines. We can test it by connecting it to a host computer through a USB cable while keeping its power switch set to OFF. A USB device should be shortly detected and then disconnected as the ESP32 is keeping rebooting (since it has not already been programmed). ",
-    "url": "/tsing-tao-console-mod/install.html#soldering-the-main-mods-pcb",
+    "doc": "Flashing RetroGo",
+    "title": "Flash your ESP32",
+    "content": "Important: do not insert any micro SD card in the console’s SD card holder ! . First, you need to install esptool on your system, as it is required to successfully flash the TsingTao Retro-Go image. It should be available in most Linux distributions as a standard package, if not you can install it by following Espressif’s setup guide. Then, connect your modded console to your computer using a USB cable. Make sure the console is powered on (power switch facing ON), and issue the following command (replace tsingtao-retrogo-v*.img with the filename of the image downloaded in the previous step): . $ esptool.py write_flash --flash_size detect 0x0 tsingtao-retrogo-v*.img . This operation can take minutes to complete. Once done, switch off the console. ",
+    "url": "/tsing-tao-console-mod/retrogo.html#flash-your-esp32",
     
-    "relUrl": "/install.html#soldering-the-main-mods-pcb"
+    "relUrl": "/retrogo.html#flash-your-esp32"
   },"6": {
-    "doc": "Installation",
-    "title": "Soldering the auxiliary PCB (handling buttons and sound)",
-    "content": "The mod’s auxiliary PCB is in charge of probing the console’s buttons and sending audio to the external speaker. It should be placed on the back side of the handeld’s original PCB, placed under the USB connector. This auxialiary PCB is connected to the mod’s main PCB through a 8-pin flat ribbon. We use small enameled wires to connect the buttons to this PCB, as shown below: . ",
-    "url": "/tsing-tao-console-mod/install.html#soldering-the-auxiliary-pcb-handling-buttons-and-sound",
+    "doc": "Flashing RetroGo",
+    "title": "First boot",
+    "content": "Format your micro SD card in FAT32 and insert it into the micro SD card holder. Then switch on the console, it will fill the micro SD card with the required folders for ROMS and themes at first boot. Switch off the console again, eject the micro SD card and copy ROM files to the corresponding folders and insert it again into the handeld. Switch it on, and you should see your games in the list of games of the console they were designed to run on. Enjoy ! . ",
+    "url": "/tsing-tao-console-mod/retrogo.html#first-boot",
     
-    "relUrl": "/install.html#soldering-the-auxiliary-pcb-handling-buttons-and-sound"
+    "relUrl": "/retrogo.html#first-boot"
   },"7": {
-    "doc": "Installation",
-    "title": "Installing the SD card holder",
-    "content": "Place and tape the SD card PCB module at the bottom of the original PCB’s back side, as showed below: . Once placed and secured, connect it to the main mod’s PCB using a 6-pin flex ribbon. Cut the main shell’s bottom half to make some room for the SD card and allow easy access from the outside. The picture below shows how it was done for our first prototype: . ",
-    "url": "/tsing-tao-console-mod/install.html#installing-the-sd-card-holder",
+    "doc": "Flashing RetroGo",
+    "title": "Frequently Asked Questions",
+    "content": " ",
+    "url": "/tsing-tao-console-mod/retrogo.html#frequently-asked-questions",
     
-    "relUrl": "/install.html#installing-the-sd-card-holder"
+    "relUrl": "/retrogo.html#frequently-asked-questions"
+  },"8": {
+    "doc": "Flashing RetroGo",
+    "title": "TsingTao is not detected when connected to my computer, did I do anything wrong ?",
+    "content": "First, make sure the USB cable used to connect the console to your computer is not a charge-only USB cable. Then, check the power switch has correctly been placed when reassembling the console: it could be misplaced and tit won’t switch the console on. If any of this worked, check your solder job and make sure the mod’s DM and DP pads are correctly connected to the type A USB plug. ",
+    "url": "/tsing-tao-console-mod/retrogo.html#tsingtao-is-not-detected-when-connected-to-my-computer-did-i-do-anything-wrong-",
+    
+    "relUrl": "/retrogo.html#tsingtao-is-not-detected-when-connected-to-my-computer-did-i-do-anything-wrong-"
+  },"9": {
+    "doc": "Flashing RetroGo",
+    "title": "Flashing RetroGo",
+    "content": " ",
+    "url": "/tsing-tao-console-mod/retrogo.html",
+    
+    "relUrl": "/retrogo.html"
   }
 }
