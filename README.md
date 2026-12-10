@@ -26,7 +26,7 @@ https://github.com/user-attachments/assets/fc6d36ce-42de-439f-9a4e-aec2ff4543af
 ## Resources
 
 The [schematic](./schematic-pcb-v4.pdf) is available as well as the [Gerber files](gerber/tsing-tao-mod-v4.gerber.zip)
-if one wants to build their own, and a dedicated [tutorial](https://virtualabs.github.io/tsing-tao-mod) details
+if one wants to build their own, and a dedicated [tutorial](https://virtualabs.github.io/tsing-tao-console-mod) details
 the whole process to reproduce this hack.
 
 ## License
