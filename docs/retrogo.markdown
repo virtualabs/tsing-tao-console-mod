@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Flashing RetroGo
-nav_order: 4
+nav_order: 5
 ---
 
 Flashing Retro-Go
