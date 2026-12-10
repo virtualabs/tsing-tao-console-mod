@@ -16,9 +16,11 @@ like the one below:
 The goal of this mod is to reuse the following components of this console:
 - console shell and lid
 - 1020 mAh battery
-- power and battery management circuit
 - TFT screen
 - speaker
+- reset button (tactile switch)
+- screen connector (24-contact FPC socket)
+- power switch
 
 This mod runs with a [Retro-Go](https://github.com/ducalex/retro-go) based firmware on a ESP32-based system and is able to
 correctly emulate ROMS for the following consoles:
@@ -38,7 +40,5 @@ Required hardware
 - desoldering wick
 - soldering flux
 - a pair of tweezers
-- AWG30 monocore wire (or similar)
-- .15mil enameled copper wire (very thin silicon-coated monocore wire could also work)
 - tiny hot plate for PCB assembly, [like this one](https://fr.aliexpress.com/item/1005008702721210.html)
-- a dremel equiped with a cutting disc, or equivalent
+- a dremel equiped with a grinding bit (or equivalent)

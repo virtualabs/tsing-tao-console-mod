@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Console teardown
+title: Tearing down the console
 nav_order: 2
 ---
 
