@@ -21,9 +21,7 @@ emulation engine!
 From outside, it's almost impossible to tell the difference but at least you'll
 be able to play some Game Boy or Game Gear games wherever you go with this handheld.
 
-<video style="width: 600px; margin-left: auto; margin-right: auto;" controls>
-<source src="https://virtualabs.fr/images/2026-02-01/tsingtao-mod-demo-720p.mp4" type="video/mp4"/>
-</video>
+https://github.com/virtualabs/tsing-tao-console-mod/raw/refs/heads/main/tsingtao-mod-demo-720p.mp4
 
 ## Resources
 
