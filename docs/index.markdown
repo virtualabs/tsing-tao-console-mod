@@ -34,11 +34,11 @@ correctly emulate ROMS for the following consoles:
 Required hardware
 -----------------
 
-- 1 cheap Chinese handeld console, [like this one](https://fr.aliexpress.com/item/1005005986614521.html)
+- 1 cheap Chinese handeld console, [like this one](https://fr.aliexpress.com/item/1005008080944993.html)
 - 1 TsingTao mod kit (PCB + components)
 - a soldering iron with enough solder (.5mm diameter recommended)
 - desoldering wick
 - soldering flux
 - a pair of tweezers
-- tiny hot plate for PCB assembly, [like this one](https://fr.aliexpress.com/item/1005008702721210.html)
+- tiny hot plate for PCB assembly, [like this one](https://fr.aliexpress.com/item/1005010536871611.html) or [this one](https://fr.aliexpress.com/item/1005006312577899.html)
 - a dremel equiped with a grinding bit (or equivalent)
